@@ -2,6 +2,7 @@ package com.scrumdapp.pkgs.kafka.configuration
 
 import org.apache.kafka.common.serialization.StringDeserializer
 import org.apache.kafka.common.serialization.StringSerializer
+import org.springframework.boot.kafka.autoconfigure.KafkaConfigBuilder
 import org.springframework.boot.kafka.autoconfigure.KafkaProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -19,7 +20,7 @@ class KafkaConfiguration {
 
     @Bean
     fun producerFactory(kafkaProperties: KafkaProperties): ProducerFactory<String, String> {
-        val props = kafkaProperties.buildProducerProperties()
+        val props = KafkaConfigBuilder.of(kafkaProperties).producer().build()
 
         return DefaultKafkaProducerFactory(
             props,
@@ -30,7 +31,7 @@ class KafkaConfiguration {
 
     @Bean
     fun consumerFactory(kafkaProperties: KafkaProperties): ConsumerFactory<String, String> {
-        val props = kafkaProperties.buildConsumerProperties()
+        val props = KafkaConfigBuilder.of(kafkaProperties).consumer().build()
 
         return DefaultKafkaConsumerFactory(
             props,
