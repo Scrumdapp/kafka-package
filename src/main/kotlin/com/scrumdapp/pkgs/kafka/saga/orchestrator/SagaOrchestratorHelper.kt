@@ -1,8 +1,8 @@
 package com.scrumdapp.pkgs.kafka.saga.orchestrator
 
-import com.scrumdapp.pkgs.kafka.dynamicListener.DynamicKafkaRegistrar
-import com.scrumdapp.pkgs.kafka.events.SagaEvent
-import com.scrumdapp.pkgs.kafka.events.SagaEventType
+import com.scrumdapp.pkgs.kafka.DynamicKafkaRegistrar
+import com.scrumdapp.pkgs.kafka.saga.SagaEvent
+import com.scrumdapp.pkgs.kafka.saga.SagaEventType
 import com.scrumdapp.pkgs.kafka.saga.orchestrator.data.SagaRepository
 import com.scrumdapp.pkgs.kafka.saga.orchestrator.data.SagaState
 import org.springframework.kafka.core.KafkaTemplate

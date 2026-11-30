@@ -1,6 +1,6 @@
-package com.scrumdapp.pkgs.kafka.errors
+package com.scrumdapp.pkgs.kafka.saga.errors
 
-import com.scrumdapp.pkgs.kafka.events.SagaResponse
+import com.scrumdapp.pkgs.kafka.saga.SagaResponse
 
 class UnknownStateSagaException(
     response: SagaResponse,

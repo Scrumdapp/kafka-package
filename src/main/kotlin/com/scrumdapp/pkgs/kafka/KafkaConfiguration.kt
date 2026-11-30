@@ -1,4 +1,4 @@
-package com.scrumdapp.pkgs.kafka.configuration
+package com.scrumdapp.pkgs.kafka
 
 import org.apache.kafka.common.serialization.StringDeserializer
 import org.apache.kafka.common.serialization.StringSerializer

@@ -1,5 +1,6 @@
-package com.scrumdapp.pkgs.kafka.configuration
+package com.scrumdapp.pkgs.kafka
 
+import com.scrumdapp.pkgs.kafka.KafkaMessageTopic
 import org.springframework.kafka.core.KafkaTemplate
 import org.springframework.kafka.support.KafkaHeaders
 import org.springframework.kafka.support.SendResult

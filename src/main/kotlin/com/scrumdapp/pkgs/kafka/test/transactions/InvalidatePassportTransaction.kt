@@ -1,12 +1,17 @@
 package com.scrumdapp.saga.test.transactions
 
-import com.scrumdapp.pkgs.kafka.events.SagaEvent
+import com.scrumdapp.pkgs.kafka.saga.SagaEvent
 import com.scrumdapp.saga.test.dto.InvalidatePassportSagaEvent
-import com.scrumdapp.pkgs.kafka.saga.orchestrator.transaction.SagaTransaction
+import com.scrumdapp.pkgs.kafka.saga.transaction.SagaTransaction
 import org.springframework.stereotype.Component
 
+@SagaMessage("com.scrumdapp.saga.passport.invalidate")
+data class InvalidatePassportSagaEvent(
+    val userId: Long,
+)
+
 @Component
-class InvalidatePassportTransaction : SagaTransaction<InvalidatePassportSagaEvent>("com.scrumdapp.saga.passports.invalidate", InvalidatePassportSagaEvent::class.java) {
+class InvalidatePassportTransaction : SagaTransaction<InvalidatePassportSagaEvent>(InvalidatePassportSagaEvent::class.java) {
     override fun execute(event: SagaEvent<InvalidatePassportSagaEvent>) {
         if (event.body.userId == 2L) {
             throw Exception("User does not exist")

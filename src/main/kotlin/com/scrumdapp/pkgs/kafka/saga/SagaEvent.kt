@@ -1,4 +1,4 @@
-package com.scrumdapp.pkgs.kafka.events
+package com.scrumdapp.pkgs.kafka.saga
 
 data class SagaEvent<T>(
     val topic: String,

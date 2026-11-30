@@ -1,8 +1,8 @@
 package com.scrumdapp.pkgs.kafka.saga.transaction
 
-import com.scrumdapp.pkgs.kafka.events.SagaEvent
-import com.scrumdapp.pkgs.kafka.events.SagaEventType
-import com.scrumdapp.pkgs.kafka.events.SagaResponseStatus
+import com.scrumdapp.pkgs.kafka.saga.SagaEvent
+import com.scrumdapp.pkgs.kafka.saga.SagaEventType
+import com.scrumdapp.pkgs.kafka.saga.SagaResponseStatus
 import org.apache.kafka.clients.consumer.ConsumerRecord
 import org.slf4j.LoggerFactory
 

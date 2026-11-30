@@ -1,8 +1,7 @@
 package com.scrumdapp.saga.test.transactions
 
-import com.scrumdapp.pkgs.kafka.events.SagaEvent
+import com.scrumdapp.pkgs.kafka.saga.SagaEvent
 import com.scrumdapp.saga.test.dto.AddUserToGroupSagaEvent
-import com.scrumdapp.pkgs.kafka.saga.orchestrator.transaction.SagaTransaction
 import com.scrumdapp.pkgs.kafka.saga.transaction.SagaTransaction
 import org.springframework.stereotype.Component
 

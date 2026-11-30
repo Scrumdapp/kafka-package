@@ -1,9 +1,9 @@
 package com.scrumdapp.pkgs.kafka.saga.transaction
 
-import com.scrumdapp.pkgs.kafka.dynamicListener.DynamicKafkaRegistrar
-import com.scrumdapp.pkgs.kafka.events.SagaEvent
-import com.scrumdapp.pkgs.kafka.events.SagaResponse
-import com.scrumdapp.pkgs.kafka.events.SagaResponseStatus
+import com.scrumdapp.pkgs.kafka.DynamicKafkaRegistrar
+import com.scrumdapp.pkgs.kafka.saga.SagaEvent
+import com.scrumdapp.pkgs.kafka.saga.SagaResponse
+import com.scrumdapp.pkgs.kafka.saga.SagaResponseStatus
 import org.springframework.kafka.core.KafkaTemplate
 import tools.jackson.databind.ObjectMapper
 import java.util.UUID
