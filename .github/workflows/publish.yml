@@ -1,14 +1,12 @@
 name: Build and publish
 
-# Publishes snapshots on pushes to main and releases on v* tags.
+# Publishes on pushes to main and on v* tags.
 #
 # Required repository secrets:
-#   REPOSILITE_RELEASES_URL   Full URL of the Reposilite releases repository,
-#                             e.g. https://repo.example.com/releases
-#   REPOSILITE_SNAPSHOTS_URL  Full URL of the Reposilite snapshots repository,
-#                             e.g. https://repo.example.com/snapshots
-#   REPOSILITE_USERNAME       Reposilite username or access token name
-#   REPOSILITE_PASSWORD       Reposilite password or access token secret
+#   REPOSILITE_URL       Full URL of the Reposilite repository,
+#                        e.g. https://repo.example.com/releases
+#   REPOSILITE_USERNAME  Reposilite username or access token name
+#   REPOSILITE_PASSWORD  Reposilite password or access token secret
 
 on:
   push:
@@ -58,20 +56,12 @@ jobs:
       - name: Validate publishing configuration
         shell: bash
         env:
-          PROJECT_VERSION: ${{ steps.version.outputs.value }}
-          REPOSILITE_RELEASES_URL: ${{ secrets.REPOSILITE_RELEASES_URL }}
-          REPOSILITE_SNAPSHOTS_URL: ${{ secrets.REPOSILITE_SNAPSHOTS_URL }}
+          REPOSILITE_URL: ${{ secrets.REPOSILITE_URL }}
           REPOSILITE_USERNAME: ${{ secrets.REPOSILITE_USERNAME }}
           REPOSILITE_PASSWORD: ${{ secrets.REPOSILITE_PASSWORD }}
         run: |
-          if [[ "${PROJECT_VERSION}" == *-SNAPSHOT ]]; then
-            url_var="REPOSILITE_SNAPSHOTS_URL"
-          else
-            url_var="REPOSILITE_RELEASES_URL"
-          fi
-
-          if [[ -z "${!url_var}" ]]; then
-            echo "::error::Repository secret ${url_var} is not configured."
+          if [[ -z "${REPOSILITE_URL}" ]]; then
+            echo "::error::REPOSILITE_URL is not configured."
             exit 1
           fi
 
@@ -88,8 +78,7 @@ jobs:
       - name: Publish to Reposilite
         env:
           PROJECT_VERSION: ${{ steps.version.outputs.value }}
-          REPOSILITE_RELEASES_URL: ${{ secrets.REPOSILITE_RELEASES_URL }}
-          REPOSILITE_SNAPSHOTS_URL: ${{ secrets.REPOSILITE_SNAPSHOTS_URL }}
+          REPOSILITE_URL: ${{ secrets.REPOSILITE_URL }}
           REPOSILITE_USERNAME: ${{ secrets.REPOSILITE_USERNAME }}
           REPOSILITE_PASSWORD: ${{ secrets.REPOSILITE_PASSWORD }}
         run: ./gradlew publish --no-daemon --stacktrace

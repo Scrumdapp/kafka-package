@@ -65,16 +65,14 @@ publishing {
     }
 
     repositories {
-        def isSnapshot = version.toString().endsWith('-SNAPSHOT')
-        def urlVariable = isSnapshot ? 'REPOSILITE_SNAPSHOTS_URL' : 'REPOSILITE_RELEASES_URL'
-        def repoUrl = providers.environmentVariable(urlVariable).orNull
+        def repoUrl = providers.environmentVariable('REPOSILITE_URL').orNull
 
         if (repoUrl) {
             def repoUsername = providers.environmentVariable('REPOSILITE_USERNAME').getOrElse('')
             def repoPassword = providers.environmentVariable('REPOSILITE_PASSWORD').getOrElse('')
 
             maven {
-                name = isSnapshot ? 'reposiliteSnapshots' : 'reposiliteReleases'
+                name = 'reposilite'
                 url = uri(repoUrl)
                 if (repoUsername || repoPassword) {
                     credentials {
