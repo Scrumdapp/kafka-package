@@ -15,7 +15,7 @@ class KafkaService(
     val template: KafkaTemplate<String, String>
 ) {
 
-    fun send(data: Any): CompletableFuture<*> {
+    fun send(data: Any): CompletableFuture<SendResult<String, String>> {
         return send(data, headers = MessageHeaderAccessor())
     }
 
