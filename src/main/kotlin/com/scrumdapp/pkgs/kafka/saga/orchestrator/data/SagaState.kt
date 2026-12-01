@@ -5,6 +5,7 @@ import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
+import org.jetbrains.annotations.PropertyKey
 
 @Entity
 class SagaState {
@@ -18,12 +19,6 @@ class SagaState {
     @Column(name = "status")
     var status: SagaStateStatus = SagaStateStatus.Waiting
 
-    @Column(name = "data", columnDefinition = "varchar(512)", length = 512)
+    @Column(name = "data", columnDefinition = "JSON", length = 512)
     var data: String = ""
-}
-
-enum class SagaStateStatus {
-    Waiting,
-    Executing,
-    Compensating
 }

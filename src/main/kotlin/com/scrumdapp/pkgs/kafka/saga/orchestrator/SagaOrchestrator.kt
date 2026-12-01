@@ -65,7 +65,7 @@ abstract class SagaOrchestrator<T>(val typeCls: Class<T>, val builder: SagaBuild
                 startFailureFlow(sagaState, data)
             }
             SagaResponseStatus.Failure if sagaState.status == SagaStateStatus.Compensating -> {
-                logger.warn("Compensation step ${sagaState.sagaStep} failed for ${this::javaClass.name}(${sagaState.id})")
+                logger.warn("Compensation step {} failed for {}({})", sagaState.sagaStep, this.javaClass.name, sagaState.id)
                 step.compensated?.invoke(sagaState, data)
                 triggerNextCompensation(sagaState, data)
             }

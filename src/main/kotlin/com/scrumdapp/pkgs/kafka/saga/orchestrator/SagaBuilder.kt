@@ -18,8 +18,8 @@ class SagaBuilder<T> {
         this.consumerGroup = consumerGroup
     }
 
-    fun step(topic: String, fn: SagaStepBuilder<T>.() -> Unit) {
-        val builder = SagaStepBuilder<T>(topic).apply(fn)
+    fun step(fn: SagaStepBuilder<T>.() -> Unit) {
+        val builder = SagaStepBuilder<T>().apply(fn)
         steps.add(builder)
     }
 

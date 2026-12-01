@@ -9,9 +9,9 @@ import org.slf4j.LoggerFactory
 
 abstract class SagaTransaction<T>(val typeCls: Class<T>): SagaTransactionHandle {
 
-    val topic = typeCls.getAnnotation(SagaMessageTopic::class.java).default
     open val consumerGroup: String? = null
 
+    val topic = typeCls.getAnnotation(SagaMessageTopic::class.java).default
     val logger = LoggerFactory.getLogger(this::class.java)
 
     private lateinit var helper: SagaTransactionHelper
