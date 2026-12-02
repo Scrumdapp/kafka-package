@@ -1,0 +1,2 @@
+com.scrumdapp.pkgs.kafka.KafkaConfiguration
+com.scrumdapp.pkgs.kafka.saga.SagaConfiguration
