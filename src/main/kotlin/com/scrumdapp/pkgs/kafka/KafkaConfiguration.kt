@@ -19,6 +19,13 @@ import org.springframework.kafka.support.serializer.JacksonJsonSerializer
 class KafkaConfiguration {
 
     @Bean
+    fun kafkaService(
+        template: KafkaTemplate<String, String>
+    ): KafkaService {
+        return KafkaService(template)
+    }
+
+    @Bean
     fun producerFactory(kafkaProperties: KafkaProperties): ProducerFactory<String, String> {
         val props = KafkaConfigBuilder.of(kafkaProperties).producer().build()
 

@@ -10,7 +10,6 @@ import org.springframework.messaging.support.MessageHeaderAccessor
 import org.springframework.stereotype.Service
 import java.util.concurrent.CompletableFuture
 
-@Service
 class KafkaService(
     val template: KafkaTemplate<String, String>
 ) {
