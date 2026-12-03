@@ -10,7 +10,7 @@ data class CheckpointSessionCreatedV1(
     val groupId: Long,
     val ownerId: Long,
     val createdDate: LocalDate,
-    val startDate: LocalTime,
+    val startTime: LocalTime,
     val durationMinutes: Int,
     val name: String
 )
