@@ -6,6 +6,7 @@ import java.util.Date
 @KafkaMessageTopic("com.scrumdapp.checkpoints.session_created.v1")
 data class CheckpointSessionCreatedV1(
     val sessionId: Long,
+    val groupId: Long,
     val ownerId: Long,
     val createdDate: Date,
     val startDate: Date,
