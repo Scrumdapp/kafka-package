@@ -3,16 +3,18 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.spring' version '2.4.21'
     id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'maven-publish'
 }
 
 group = 'com.scrumdapp.pkgs'
-version = '0.0.1-SNAPSHOT'
+version = providers.environmentVariable('PROJECT_VERSION').getOrElse('0.0.1-SNAPSHOT')
 description = 'kafka'
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
     }
+    withSourcesJar()
 }
 
 repositories {
@@ -26,6 +28,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     testImplementation 'org.springframework.boot:spring-boot-starter-kafka-test'
     testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5'
+    testRuntimeOnly 'com.h2database:h2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -37,4 +40,47 @@ kotlin {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// This project is published as a library; the plain jar is the consumable artifact.
+tasks.named('bootJar') {
+    enabled = false
+}
+
+tasks.named('jar') {
+    archiveClassifier = ''
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'kafka'
+
+            pom {
+                name = 'kafka'
+                description = project.description
+            }
+        }
+    }
+
+    repositories {
+        def repoUrl = providers.environmentVariable('REPOSILITE_URL').orNull
+
+        if (repoUrl) {
+            def repoUsername = providers.environmentVariable('REPOSILITE_USERNAME').getOrElse('')
+            def repoPassword = providers.environmentVariable('REPOSILITE_PASSWORD').getOrElse('')
+
+            maven {
+                name = 'reposilite'
+                url = uri(repoUrl)
+                if (repoUsername || repoPassword) {
+                    credentials {
+                        username = repoUsername
+                        password = repoPassword
+                    }
+                }
+            }
+        }
+    }
 }
