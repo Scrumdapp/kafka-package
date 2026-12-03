@@ -2,15 +2,16 @@ package com.scrumdapp.pkgs.kafka.saga.transaction
 
 import com.scrumdapp.pkgs.kafka.saga.SagaEvent
 import com.scrumdapp.pkgs.kafka.saga.SagaEventType
+import com.scrumdapp.pkgs.kafka.saga.SagaMessageTopic
 import com.scrumdapp.pkgs.kafka.saga.SagaResponseStatus
 import org.apache.kafka.clients.consumer.ConsumerRecord
 import org.slf4j.LoggerFactory
 
 abstract class SagaTransaction<T>(val typeCls: Class<T>): SagaTransactionHandle {
 
-    protected abstract val topic: String
-    protected open val consumerGroup: String? = null
+    open val consumerGroup: String? = null
 
+    val topic = typeCls.getAnnotation(SagaMessageTopic::class.java).default
     val logger = LoggerFactory.getLogger(this::class.java)
 
     private lateinit var helper: SagaTransactionHelper

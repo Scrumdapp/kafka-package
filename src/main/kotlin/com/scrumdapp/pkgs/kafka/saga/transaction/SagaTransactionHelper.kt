@@ -22,12 +22,6 @@ class SagaTransactionHelper(
         }
     }
 
-    init {
-        for (handle in handles) {
-            handle.__setupInternal(this)
-        }
-    }
-
     fun <T> emitEvent(event: SagaEvent<T>, status: SagaResponseStatus) {
         val response = SagaResponse(event.receivingTopic, UUID.randomUUID().toString(), event.sagaId, event.eventStep, status)
         template.send(event.receivingTopic, toJsonString(response))

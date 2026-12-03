@@ -1,9 +1,11 @@
 package com.scrumdapp.pkgs.kafka.saga.orchestrator
 
+import com.scrumdapp.pkgs.kafka.saga.SagaMessageTopic
 import com.scrumdapp.pkgs.kafka.saga.orchestrator.data.SagaState
 
-class SagaStepBuilder<T>(private val topic: String) {
+class SagaStepBuilder<T> {
 
+    private var topic: String? = null
     private var eventBody: ((model: SagaState, data: T) -> Any)? = null
     private var compensationBody: ((model: SagaState, data: T) -> Any)? = null
     private var completed: ((model: SagaState, data: T) -> Unit)? = null
@@ -11,7 +13,8 @@ class SagaStepBuilder<T>(private val topic: String) {
     private var failed: ((model: SagaState, data: T) -> Unit)? = null
     private var finished: ((model: SagaState, data: T) -> Unit)? = null
 
-    fun <TBody> createEventBody(fn: (model: SagaState, data: T) -> TBody) {
+    fun <TBody> createEventBody(typeCls: Class<TBody>, fn: (model: SagaState, data: T) -> TBody) {
+        topic = typeCls.getAnnotation(SagaMessageTopic::class.java).default
         eventBody = { m, d -> fn(m, d) as Any }
     }
 
@@ -36,8 +39,12 @@ class SagaStepBuilder<T>(private val topic: String) {
     }
 
     fun build(): SagaStepData<T> {
+        if (topic == null || topic.isNullOrBlank()) {
+            throw Exception("Topic was not set, please use createEventBody<T> to set it")
+        }
+
         return SagaStepData(
-            topic,
+            topic!!,
             eventBody!!,
             compensationBody ?: eventBody!!,
             completed,
