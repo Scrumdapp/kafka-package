@@ -6,7 +6,9 @@ import org.springframework.boot.kafka.autoconfigure.KafkaConfigBuilder
 import org.springframework.boot.kafka.autoconfigure.KafkaProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.kafka.annotation.KafkaListenerAnnotationBeanPostProcessor
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory
+import org.springframework.kafka.config.KafkaListenerConfigUtils
 import org.springframework.kafka.core.ConsumerFactory
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory
 import org.springframework.kafka.core.DefaultKafkaProducerFactory
@@ -23,6 +25,11 @@ class KafkaConfiguration {
         template: KafkaTemplate<String, String>
     ): KafkaService {
         return KafkaService(template)
+    }
+
+    @Bean(name = [KafkaListenerConfigUtils.KAFKA_LISTENER_ANNOTATION_PROCESSOR_BEAN_NAME])
+    fun kafkaListenerAnnotationBeanPostProcessor(): KafkaListenerAnnotationBeanPostProcessor<Any, Any> {
+        return MethodAwareKafkaListenerBpp()
     }
 
     @Bean
