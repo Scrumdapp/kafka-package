@@ -1,2 +1,3 @@
 com.scrumdapp.pkgs.kafka.KafkaConfiguration
-com.scrumdapp.pkgs.kafka.saga.SagaConfiguration
+com.scrumdapp.pkgs.kafka.saga.orchestrator.SagaOrchestratorConfiguration
+com.scrumdapp.pkgs.kafka.saga.transaction.SagaTransactionConfiguration
