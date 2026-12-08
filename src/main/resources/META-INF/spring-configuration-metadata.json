@@ -1,7 +1,7 @@
 {
   "properties": [
     {
-      "name": "scrumdapp.saga.enabled",
+      "name": "scrumdapp.saga.orchestrator.enabled",
       "type": "java.lang.Boolean",
       "description": "Enable the saga controllers, Please note that you must include the migrations as well!"
     }
