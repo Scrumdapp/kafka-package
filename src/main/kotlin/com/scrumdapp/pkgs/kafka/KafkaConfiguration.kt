@@ -29,6 +29,13 @@ class KafkaConfiguration {
         return KafkaService(template)
     }
 
+    @Bean
+    fun dynamicKafkaRegistrar(
+        containerFactory: ConcurrentKafkaListenerContainerFactory<String, String>
+    ): DynamicKafkaRegistrar {
+        return DynamicKafkaRegistrar(containerFactory)
+    }
+
     @Bean(name = [KafkaListenerConfigUtils.KAFKA_LISTENER_ANNOTATION_PROCESSOR_BEAN_NAME])
     fun kafkaListenerAnnotationBeanPostProcessor(): KafkaListenerAnnotationBeanPostProcessor<Any, Any> {
         return MethodAwareKafkaListenerBpp()

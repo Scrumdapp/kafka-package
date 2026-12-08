@@ -3,10 +3,8 @@ package com.scrumdapp.pkgs.kafka
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory
 import org.springframework.kafka.listener.ConcurrentMessageListenerContainer
 import org.springframework.kafka.listener.MessageListener
-import org.springframework.stereotype.Service
 import java.util.concurrent.ConcurrentHashMap
 
-@Service
 class DynamicKafkaRegistrar(
     val containerFactory: ConcurrentKafkaListenerContainerFactory<String, String>,
 ) {
