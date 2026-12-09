@@ -1,16 +1,17 @@
 package com.scrumdapp.pkgs.kafka.saga.transaction
 
 import com.scrumdapp.pkgs.kafka.DynamicKafkaRegistrar
+import com.scrumdapp.pkgs.kafka.KafkaService
 import com.scrumdapp.pkgs.kafka.saga.SagaEvent
 import com.scrumdapp.pkgs.kafka.saga.SagaResponse
 import com.scrumdapp.pkgs.kafka.saga.SagaResponseStatus
-import org.springframework.kafka.core.KafkaTemplate
+import org.springframework.messaging.support.MessageHeaderAccessor
 import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 
 class SagaTransactionHelper(
     val registrar: DynamicKafkaRegistrar,
-    val template: KafkaTemplate<String, String>,
+    val kafka: KafkaService,
     handles: List<SagaTransactionHandle>
 ) {
 
@@ -24,7 +25,7 @@ class SagaTransactionHelper(
 
     fun <T> emitEvent(event: SagaEvent<T>, status: SagaResponseStatus) {
         val response = SagaResponse(event.receivingTopic, UUID.randomUUID().toString(), event.sagaId, event.eventStep, status)
-        template.send(event.receivingTopic, toJsonString(response))
+        kafka.sendWithTopic(event.receivingTopic, response, MessageHeaderAccessor())
     }
 
     fun <T> toJsonString(raw: T): String {

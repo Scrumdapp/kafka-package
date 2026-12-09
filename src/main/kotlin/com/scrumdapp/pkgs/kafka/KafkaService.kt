@@ -20,6 +20,10 @@ class KafkaService(
 
     fun send(data: Any, headers: MessageHeaderAccessor): CompletableFuture<SendResult<String, String>> {
         val topic = data.javaClass.getAnnotation(KafkaMessageTopic::class.java).default
+        return sendWithTopic(topic, data, headers)
+    }
+
+    fun sendWithTopic(topic: String, data: Any, headers: MessageHeaderAccessor): CompletableFuture<SendResult<String, String>> {
         headers.setHeader(KafkaHeaders.TOPIC, topic)
         headers.setHeader(MessageHeaders.CONTENT_TYPE, "application/json")
         val message = MessageBuilder

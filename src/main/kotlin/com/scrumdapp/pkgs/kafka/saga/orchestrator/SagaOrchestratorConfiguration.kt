@@ -1,6 +1,7 @@
 package com.scrumdapp.pkgs.kafka.saga.orchestrator
 
 import com.scrumdapp.pkgs.kafka.DynamicKafkaRegistrar
+import com.scrumdapp.pkgs.kafka.KafkaService
 import com.scrumdapp.pkgs.kafka.saga.orchestrator.data.SagaRepository
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.boot.autoconfigure.AutoConfigurationPackage
@@ -10,7 +11,6 @@ import org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoCo
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.data.jpa.repository.JpaRepository
-import org.springframework.kafka.core.KafkaTemplate
 
 @Configuration
 @ConditionalOnClass(JpaRepository::class)
@@ -26,9 +26,9 @@ class SagaOrchestratorConfiguration {
     fun sagaOrchestrationHelper(
         repository: SagaRepository,
         registrar: DynamicKafkaRegistrar,
-        template: KafkaTemplate<String, String>,
+        kafka: KafkaService,
         handles: List<SagaOrchestratorHandle>,
     ): SagaOrchestratorHelper {
-        return SagaOrchestratorHelper(repository, registrar, template, handles)
+        return SagaOrchestratorHelper(repository, registrar, kafka, handles)
     }
 }
