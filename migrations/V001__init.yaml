@@ -8,7 +8,7 @@ operations:
         - name: status
           type: smallint
         - name: data
-          type: json
+          type: text
       constraints:
         - columns:
             - id

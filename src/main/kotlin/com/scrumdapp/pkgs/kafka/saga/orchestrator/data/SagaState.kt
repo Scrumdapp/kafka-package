@@ -18,6 +18,6 @@ class SagaState {
     @Column(name = "status")
     var status: SagaStateStatus = SagaStateStatus.Waiting
 
-    @Column(name = "data", columnDefinition = "JSON")
+    @Column(name = "data", columnDefinition = "TEXT")
     var data: String = ""
 }
